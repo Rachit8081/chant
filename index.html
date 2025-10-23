@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌸 राधा नाम जप काउंटर 🌸</title>
+<style>
+    body {
+        font-family: "Noto Sans Devanagari", sans-serif;
+        background-color: #fff5b0;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+        color: #5a3902;
+    }
+    header {
+        background: linear-gradient(90deg, #f7ce68, #fbab7e);
+        padding: 15px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    header img {
+        width: 160px;
+        border-radius: 15px;
+        margin: 10px 0;
+    }
+    #quote {
+        font-style: italic;
+        font-weight: bold;
+        color: #7a4e00;
+        margin-bottom: 10px;
+    }
+    h1 {
+        margin-top: 10px;
+        font-size: 1.8em;
+        color: #7a4e00;
+    }
+    #counter {
+        font-size: 2em;
+        margin: 10px;
+        color: #8b0000;
+    }
+    #radhaBtn {
+        font-size: 2.5em;
+        background-color: #ffcc33;
+        border: none;
+        border-radius: 50px;
+        padding: 15px 40px;
+        cursor: pointer;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        transition: transform 0.1s;
+    }
+    #radhaBtn:hover {
+        background-color: #ffd84d;
+        transform: scale(1.05);
+    }
+    .btn {
+        margin: 8px;
+        padding: 10px 20px;
+        border-radius: 10px;
+        border: none;
+        background-color: #f2b705;
+        cursor: pointer;
+        font-weight: bold;
+    }
+    footer {
+        margin-top: 25px;
+        font-size: 0.85em;
+        background: #fff1a8;
+        padding: 10px;
+    }
+    #goalDisplay {
+        font-weight: bold;
+        margin-top: 8px;
+        color: #3d2b00;
+    }
+</style>
+</head>
+<body>
+
+<!-- 🔔 Suggestion Line (Always Visible on Top) -->
+<div style="position:fixed; top:0; left:0; width:100%; z-index:9999;">
+  <marquee behavior="scroll" direction="left" scrollamount="5" 
+  style="background-color:#fff7b3; color:#7a4e00; font-weight:bold; padding:8px; border-bottom:2px solid #e0b000;">
+    अगर आप अपना कोई सुझाव देना चाहते हैं तो इस नंबर <b>8081828647</b> पर व्हाट्सएप कर सकते हैं 📱
+  </marquee>
+</div>
+
+
+<header>
+    <img src="F:\DOWNLOADS F\23-10-2025\NAM JAP PROJECT\Premanand_Ji.jpg.jpg" alt="Premanand Ji Maharaj">
+    <div id="quote">
+        नाम जप चल रहा है तो भगवान और गुरु आपके साथ ही हैं।
+    </div>
+</header>
+
+<main>
+    <h1>🌸 राधा नाम जप काउंटर 🌸</h1>
+
+    <!-- Beautiful Login Box -->
+    <div id="loginBox" style="
+        background: linear-gradient(135deg, #fff7b3, #ffe066);
+        border: 3px solid #e0b000;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        border-radius: 20px;
+        padding: 20px;
+        width: fit-content;
+        margin: 0 auto 20px auto;
+        text-align: center;
+        font-weight: bold;
+        color: #6b4000;
+    ">
+        <label style="font-size: 1.2em;">🙏 अपना नाम डालें:</label><br><br>
+        <input type="text" id="username" placeholder="अपना नाम यहाँ लिखें" 
+            style="padding: 10px 20px; border: 2px solid #e0b000; border-radius: 15px; 
+            font-size: 1em; text-align: center; outline: none; background-color: #fffbe0;">
+        <br><br>
+        <button class="btn" onclick="login()" 
+            style="background: linear-gradient(90deg,#ffcc33,#ffb300);
+            color: #5a3902; border-radius: 20px; font-size: 1.1em; padding: 10px 25px; 
+            box-shadow: 0 3px 5px rgba(0,0,0,0.2); cursor:pointer;">
+            🌸 Login 🌸
+        </button>
+    </div>
+
+    <!-- Goal Section -->
+    <div id="goalSection" style="display:none;">
+        <button class="btn" onclick="setGoal()">🎯 Goal सेट करें</button>
+        <div id="goalDisplay"></div>
+    </div>
+
+    <!-- Logout Section -->
+    <div id="logoutSection" style="display:none;">
+        <button class="btn" onclick="logout()" style="background:#ff9f43;">🚪 Logout</button>
+    </div>
+
+    <h2 id="counter">कुल नाम जप: 0</h2>
+    <button id="radhaBtn" onclick="increment()">🌸 राधा 🌸</button>
+
+    <div>
+        <button class="btn" onclick="printRecords()">🖨️ Print Jap Record</button>
+    </div>
+
+    <!-- Mala Counter Box -->
+    <div id="malaBox" style="
+        background:#fff3b0;
+        border:2px solid #e0b000;
+        padding:10px;
+        width:fit-content;
+        margin:15px auto;
+        border-radius:15px;
+        font-weight:bold;
+        color:#6b4000;
+        box-shadow:0 2px 6px rgba(0,0,0,0.2);
+    ">
+        🙏 कुल मालाएँ: <span id="malaCount">0</span>
+    </div>
+
+</main>
+
+<footer>
+    ⚠️ अगर आप browser की history या cache clear करते हैं तो आपका सारा data मिट जाएगा।
+</footer>
+
+<audio id="radhaAudio" src="F:\DOWNLOADS F\23-10-2025\NAM JAP PROJECT\radha_voice.m4a.m4a"></audio>
+
+<script>
+let username = "";
+let count = 0;
+let goal = 0;
+
+function login() {
+    username = document.getElementById("username").value.trim();
+    if (!username) {
+        alert("कृपया अपना नाम डालें!");
+        return;
+    }
+    localStorage.setItem("currentUser", username);
+    document.getElementById("goalSection").style.display = "block";
+    document.getElementById("logoutSection").style.display = "block";
+    loadData();
+}
+
+function loadData() {
+    username = localStorage.getItem("currentUser") || username;
+    if (username) {
+        const data = JSON.parse(localStorage.getItem("radhaJap_" + username)) || [];
+        count = data.length;
+        document.getElementById("goalSection").style.display = "block";
+        document.getElementById("logoutSection").style.display = "block";
+        updateCounter();
+    }
+}
+
+function increment() {
+    if (!username) {
+        alert("पहले Login करें!");
+        return;
+    }
+    count++;
+    updateCounter();
+    const now = new Date();
+    const record = {
+        date: now.toLocaleDateString(),
+        time: now.toLocaleTimeString()
+    };
+    const key = "radhaJap_" + username;
+    const existing = JSON.parse(localStorage.getItem(key)) || [];
+    existing.push(record);
+    localStorage.setItem(key, JSON.stringify(existing));
+
+    document.getElementById("radhaAudio").play();
+}
+
+function updateCounter() {
+    document.getElementById("counter").innerText = "कुल नाम जप: " + count;
+    if (goal > 0) {
+        document.getElementById("goalDisplay").innerText = `🎯 आज का लक्ष्य: ${goal} | प्रगति: ${count}/${goal}`;
+    }
+    document.getElementById("malaCount").innerText = Math.floor(count / 108);
+}
+
+function setGoal() {
+    const g = prompt("अपना daily goal लिखें (जितना नाम जप करना है)");
+    if (g && !isNaN(g)) {
+        goal = parseInt(g);
+        localStorage.setItem("goal_" + username, goal);
+        updateCounter();
+    }
+}
+
+function logout() {
+    localStorage.removeItem("currentUser");
+    alert("आपने Logout कर लिया है 🌸");
+    location.reload();
+}
+
+function printRecords() {
+    if (!username) {
+        alert("पहले Login करें!");
+        return;
+    }
+    const data = JSON.parse(localStorage.getItem("radhaJap_" + username)) || [];
+    if (data.length === 0) {
+        alert("अभी तक कोई नाम जप record नहीं है!");
+        return;
+    }
+
+    let printWin = window.open("", "", "width=800,height=600");
+    printWin.document.write("<h2>🌸 राधा नाम जप रिकॉर्ड 🌸</h2>");
+    printWin.document.write(`<p>भक्त: <b>${username}</b></p>`);
+    printWin.document.write("<table border='1' cellspacing='0' cellpadding='5'><tr><th>तारीख</th><th>समय</th></tr>");
+    data.forEach(r => {
+        printWin.document.write(`<tr><td>${r.date}</td><td>${r.time}</td></tr>`);
+    });
+    printWin.document.write("</table>");
+    printWin.document.close();
+    printWin.print();
+}
+
+window.onload = loadData;
+</script>
+
+</body>
+</html>
